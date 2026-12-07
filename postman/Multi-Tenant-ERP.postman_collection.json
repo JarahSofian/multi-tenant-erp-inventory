@@ -1,0 +1,12 @@
+{
+  "info": {"name":"Multi-Tenant ERP Inventory API","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable":[{"key":"baseUrl","value":"http://localhost:8080"},{"key":"token","value":""}],
+  "item":[
+    {"name":"Register company","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"companyName\":\"Northwind Demo\",\"email\":\"admin@example.test\",\"password\":\"ChangeThis_12345!\"}"},"url":"{{baseUrl}}/api/account/register-company"}},
+    {"name":"Login","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"email\":\"admin@example.test\",\"password\":\"ChangeThis_12345!\"}"},"url":"{{baseUrl}}/api/account/login"}},
+    {"name":"Create category","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"\"Electronics\""},"url":"{{baseUrl}}/api/categories"}},
+    {"name":"List products","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/products?page=1&pageSize=20"}},
+    {"name":"Low stock","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/inventory/low-stock"}},
+    {"name":"Stock movements","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/inventory/movements"}}
+  ]
+}
